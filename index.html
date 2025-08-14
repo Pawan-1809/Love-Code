@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Love</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Background Video -->
+    <video class="video-bg" autoplay loop muted>
+      <source src="bg_video.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <div class="container">
+      <div class="post" id="post">
+        <div class="heart">❤️</div>
+      </div>
+      <div class="background-hearts" id="hearts"></div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="popup" id="popup">
+      <h1 id="popup-title">Happy New Year My Love</h1>
+      <p id="popup-text">
+        Wishing you a great, happy, and joyful day this year!
+      </p>
+    </div>
+
+    <script>
+      const post = document.getElementById("post");
+      const popup = document.getElementById("popup");
+      const overlay = document.getElementById("overlay");
+      const popupTitle = document.getElementById("popup-title");
+      const popupText = document.getElementById("popup-text");
+
+      const messages = [
+        {
+          title: "You Light Up My Life",
+          text: "You are the sunshine that brightens my every moment.",
+        },
+        {
+          title: "My Heart Beats for You",
+          text: "In the symphony of life, you are my favorite melody.",
+        },
+        {
+          title: "Forever Yours",
+          text: "Your love is my most cherished treasure.",
+        },
+        {
+          title: "You're My Universe",
+          text: "Every star in my sky shines for you.",
+        },
+        {
+          title: "Endless Love",
+          text: "With you, every moment feels like a beautiful dream.",
+        },
+      ];
+
+      post.addEventListener("click", () => {
+        const randomMessage =
+          messages[Math.floor(Math.random() * messages.length)];
+        popupTitle.textContent = randomMessage.title;
+        popupText.textContent = randomMessage.text;
+        popup.style.display = "block";
+        overlay.style.display = "block";
+      });
+
+      overlay.addEventListener("click", () => {
+        popup.style.display = "none";
+        overlay.style.display = "none";
+      });
+
+      const hearts = document.getElementById("hearts");
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+        heart.style.animationDelay = Math.random() * 2 + "s";
+        hearts.appendChild(heart);
+      }
+    </script>
+  </body>
+</html>
